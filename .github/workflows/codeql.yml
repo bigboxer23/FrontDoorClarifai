@@ -1,7 +1,9 @@
 name: "CodeQL"
 
 on:
-  pull_request_target:
+  push:
+    branches: [ master ]
+  pull_request:
   schedule:
     - cron: '16 3 * * 0'
 
@@ -22,8 +24,6 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
-        with:
-          ref: ${{ github.ref }}
       # Initializes the CodeQL tools for scanning.
       - name: Initialize CodeQL
         uses: github/codeql-action/init@v4
